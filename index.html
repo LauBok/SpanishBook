@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Spanish Course A1-C2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📚 Complete Spanish Course</h1>
+            <p class="subtitle">From Beginner (A1) to Mastery (C2)</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress"></div>
+            </div>
+            <p class="progress-text">Overall Progress: <span id="progressPercent">0%</span></p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+            <button class="nav-btn" onclick="showSection('units')">📖 Units</button>
+            <button class="nav-btn" onclick="showSection('exercises')">✏️ Exercises</button>
+            <button class="nav-btn" onclick="showSection('reading')">📰 Reading</button>
+            <button class="nav-btn" onclick="showSection('vocabulary')">📝 Vocabulary</button>
+            <button class="nav-btn" onclick="showSection('progress')">📊 Progress</button>
+        </nav>
+
+        <!-- Spanish Accent Helper (Floating) -->
+        <div id="accentHelper" class="accent-helper">
+            <button class="accent-toggle" onclick="toggleAccentHelper()">á é í ó ú ñ ¿ ¡</button>
+            <div id="accentPanel" class="accent-panel" style="display: none;">
+                <div class="accent-section">
+                    <p class="accent-label">Vowels with accent:</p>
+                    <button onclick="insertChar('á')" class="accent-btn">á</button>
+                    <button onclick="insertChar('é')" class="accent-btn">é</button>
+                    <button onclick="insertChar('í')" class="accent-btn">í</button>
+                    <button onclick="insertChar('ó')" class="accent-btn">ó</button>
+                    <button onclick="insertChar('ú')" class="accent-btn">ú</button>
+                    <button onclick="insertChar('Á')" class="accent-btn">Á</button>
+                    <button onclick="insertChar('É')" class="accent-btn">É</button>
+                    <button onclick="insertChar('Í')" class="accent-btn">Í</button>
+                    <button onclick="insertChar('Ó')" class="accent-btn">Ó</button>
+                    <button onclick="insertChar('Ú')" class="accent-btn">Ú</button>
+                </div>
+                <div class="accent-section">
+                    <p class="accent-label">Special characters:</p>
+                    <button onclick="insertChar('ñ')" class="accent-btn">ñ</button>
+                    <button onclick="insertChar('Ñ')" class="accent-btn">Ñ</button>
+                    <button onclick="insertChar('ü')" class="accent-btn">ü</button>
+                    <button onclick="insertChar('Ü')" class="accent-btn">Ü</button>
+                    <button onclick="insertChar('¿')" class="accent-btn">¿</button>
+                    <button onclick="insertChar('¡')" class="accent-btn">¡</button>
+                    <button onclick="insertChar('«')" class="accent-btn">«</button>
+                    <button onclick="insertChar('»')" class="accent-btn">»</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <h2>Welcome to Your Spanish Learning Journey!</h2>
+
+            <div class="info-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-bottom: 20px;">
+                <h3 style="color: white;">⌨️ Typing Spanish Accents Made Easy!</h3>
+                <p><strong>Use keyboard shortcuts:</strong> Type a backtick (`) after letters to add accents automatically!</p>
+                <ul style="columns: 2; column-gap: 20px;">
+                    <li><code>a`</code> → á</li>
+                    <li><code>e`</code> → é</li>
+                    <li><code>i`</code> → í</li>
+                    <li><code>o`</code> → ó</li>
+                    <li><code>u`</code> → ú</li>
+                    <li><code>n`</code> → ñ</li>
+                    <li><code>u``</code> → ü (double backtick)</li>
+                    <li><code>?`</code> → ¿</li>
+                    <li><code>!`</code> → ¡</li>
+                </ul>
+                <p><strong>Or click the floating button</strong> (bottom-right corner) for a character palette!</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Course Structure</h3>
+                <ul>
+                    <li><strong>Semester 1 (A1):</strong> Units 1-15 - Beginner</li>
+                    <li><strong>Semester 2 (A2):</strong> Units 16-30 - Elementary</li>
+                    <li><strong>Semester 3 (B1):</strong> Units 31-45 - Intermediate</li>
+                    <li><strong>Semester 4 (B2):</strong> Units 46-60 - Upper Intermediate</li>
+                    <li><strong>Semester 5 (C1):</strong> Units 61-75 - Advanced</li>
+                    <li><strong>Semester 6 (C2):</strong> Units 76-90 - Mastery</li>
+                </ul>
+            </div>
+
+            <div class="semester-grid">
+                <div class="semester-card" onclick="loadSemester(1)">
+                    <h3>Semester 1: A1</h3>
+                    <p>Beginner Level</p>
+                    <p class="unit-count">Units 1-15</p>
+                </div>
+                <div class="semester-card" onclick="loadSemester(2)">
+                    <h3>Semester 2: A2</h3>
+                    <p>Elementary Level</p>
+                    <p class="unit-count">Units 16-30</p>
+                </div>
+                <div class="semester-card" onclick="loadSemester(3)">
+                    <h3>Semester 3: B1</h3>
+                    <p>Intermediate Level</p>
+                    <p class="unit-count">Units 31-45</p>
+                </div>
+                <div class="semester-card" onclick="loadSemester(4)">
+                    <h3>Semester 4: B2</h3>
+                    <p>Upper Intermediate</p>
+                    <p class="unit-count">Units 46-60</p>
+                </div>
+                <div class="semester-card" onclick="loadSemester(5)">
+                    <h3>Semester 5: C1</h3>
+                    <p>Advanced Level</p>
+                    <p class="unit-count">Units 61-75</p>
+                </div>
+                <div class="semester-card" onclick="loadSemester(6)">
+                    <h3>Semester 6: C2</h3>
+                    <p>Mastery Level</p>
+                    <p class="unit-count">Units 76-90</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Units Section -->
+        <section id="units" class="content-section">
+            <div class="section-header">
+                <h2>Course Units</h2>
+                <div class="filter-buttons">
+                    <button onclick="filterUnits('all')" class="filter-btn active">All</button>
+                    <button onclick="filterUnits('A1')" class="filter-btn">A1</button>
+                    <button onclick="filterUnits('A2')" class="filter-btn">A2</button>
+                    <button onclick="filterUnits('B1')" class="filter-btn">B1</button>
+                    <button onclick="filterUnits('B2')" class="filter-btn">B2</button>
+                    <button onclick="filterUnits('C1')" class="filter-btn">C1</button>
+                    <button onclick="filterUnits('C2')" class="filter-btn">C2</button>
+                </div>
+            </div>
+            <div id="unitsList" class="units-list"></div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="exercises" class="content-section">
+            <h2>Interactive Exercises</h2>
+            <div class="exercise-selector">
+                <label for="exerciseUnit">Select Unit:</label>
+                <select id="exerciseUnit" onchange="loadExercises()">
+                    <option value="">Choose a unit...</option>
+                </select>
+            </div>
+            <div id="exerciseContent" class="exercise-container"></div>
+        </section>
+
+        <!-- Reading Section -->
+        <section id="reading" class="content-section">
+            <h2>📰 Reading Practice</h2>
+            <div class="reading-selector">
+                <label for="readingLevel">Level:</label>
+                <select id="readingLevel" onchange="loadReadings()">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2">A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                    <option value="C2">C2 - Mastery</option>
+                </select>
+            </div>
+            <div id="readingContent" class="reading-container"></div>
+        </section>
+
+        <!-- Vocabulary Section -->
+        <section id="vocabulary" class="content-section">
+            <h2>📝 Vocabulary Lists</h2>
+            <div class="vocab-selector">
+                <label for="vocabUnit">Select Unit:</label>
+                <select id="vocabUnit" onchange="loadVocabulary()">
+                    <option value="">Choose a unit...</option>
+                </select>
+            </div>
+            <div id="vocabularyContent" class="vocabulary-container"></div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="content-section">
+            <h2>📊 Your Progress</h2>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <h3>Units Completed</h3>
+                    <p class="stat-number" id="unitsCompleted">0/90</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Exercises Done</h3>
+                    <p class="stat-number" id="exercisesDone">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <p class="stat-number" id="avgScore">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Study Time</h3>
+                    <p class="stat-number" id="studyTime">0h</p>
+                </div>
+            </div>
+            <div class="level-progress">
+                <h3>Progress by Level</h3>
+                <div class="level-bar">
+                    <span>A1 (Beginner)</span>
+                    <div class="bar"><div class="bar-fill" id="progressA1"></div></div>
+                    <span id="percentA1">0%</span>
+                </div>
+                <div class="level-bar">
+                    <span>A2 (Elementary)</span>
+                    <div class="bar"><div class="bar-fill" id="progressA2"></div></div>
+                    <span id="percentA2">0%</span>
+                </div>
+                <div class="level-bar">
+                    <span>B1 (Intermediate)</span>
+                    <div class="bar"><div class="bar-fill" id="progressB1"></div></div>
+                    <span id="percentB1">0%</span>
+                </div>
+                <div class="level-bar">
+                    <span>B2 (Upper Intermediate)</span>
+                    <div class="bar"><div class="bar-fill" id="progressB2"></div></div>
+                    <span id="percentB2">0%</span>
+                </div>
+                <div class="level-bar">
+                    <span>C1 (Advanced)</span>
+                    <div class="bar"><div class="bar-fill" id="progressC1"></div></div>
+                    <span id="percentC1">0%</span>
+                </div>
+                <div class="level-bar">
+                    <span>C2 (Mastery)</span>
+                    <div class="bar"><div class="bar-fill" id="progressC2"></div></div>
+                    <span id="percentC2">0%</span>
+                </div>
+            </div>
+            <button onclick="resetProgress()" class="btn-danger">Reset All Progress</button>
+        </section>
+
+        <!-- Unit Detail Modal -->
+        <div id="unitModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeUnitModal()">&times;</span>
+                <div id="unitDetail"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize lessons content object -->
+    <script>
+        const lessonsContent = {};
+    </script>
+
+    <!-- Load individual unit content files -->
+    <!-- A1 Level Units (1-15) - Beginner -->
+    <script src="units/unit-01.js"></script>
+    <script src="units/unit-02.js"></script>
+    <script src="units/unit-03.js"></script>
+    <script src="units/unit-04.js"></script>
+    <script src="units/unit-05.js"></script>
+    <script src="units/unit-06.js"></script>
+    <script src="units/unit-07.js"></script>
+    <script src="units/unit-08.js"></script>
+    <script src="units/unit-09.js"></script>
+    <script src="units/unit-10.js"></script>
+    <script src="units/unit-11.js"></script>
+    <script src="units/unit-12.js"></script>
+    <script src="units/unit-13.js"></script>
+    <script src="units/unit-14.js"></script>
+    <script src="units/unit-15.js"></script>
+
+    <!-- A2 Level Units (16-30) - Elementary -->
+    <script src="units/unit-16.js"></script>
+    <script src="units/unit-17.js"></script>
+    <script src="units/unit-18.js"></script>
+    <script src="units/unit-19.js"></script>
+    <script src="units/unit-20.js"></script>
+    <script src="units/unit-21.js"></script>
+    <script src="units/unit-22.js"></script>
+    <script src="units/unit-23.js"></script>
+    <script src="units/unit-24.js"></script>
+    <script src="units/unit-25.js"></script>
+    <script src="units/unit-26.js"></script>
+    <script src="units/unit-27.js"></script>
+    <script src="units/unit-28.js"></script>
+    <script src="units/unit-29.js"></script>
+    <script src="units/unit-30.js"></script>
+
+    <!-- B1 Level Units (31-45) - Intermediate -->
+    <script src="units/unit-31.js"></script>
+    <script src="units/unit-32.js"></script>
+    <script src="units/unit-33.js"></script>
+    <script src="units/unit-34.js"></script>
+    <script src="units/unit-35.js"></script>
+    <script src="units/unit-36.js"></script>
+    <script src="units/unit-37.js"></script>
+    <script src="units/unit-38.js"></script>
+    <script src="units/unit-39.js"></script>
+    <script src="units/unit-40.js"></script>
+    <script src="units/unit-41.js"></script>
+    <script src="units/unit-42.js"></script>
+    <script src="units/unit-43.js"></script>
+    <script src="units/unit-44.js"></script>
+    <script src="units/unit-45.js"></script>
+
+    <!-- B2 Level Units (46-60) - Upper Intermediate -->
+    <script src="units/unit-46.js"></script>
+    <script src="units/unit-47.js"></script>
+    <script src="units/unit-48.js"></script>
+    <script src="units/unit-49.js"></script>
+    <script src="units/unit-50.js"></script>
+    <script src="units/unit-51.js"></script>
+    <script src="units/unit-52.js"></script>
+    <script src="units/unit-53.js"></script>
+    <script src="units/unit-54.js"></script>
+    <script src="units/unit-55.js"></script>
+    <script src="units/unit-56.js"></script>
+    <script src="units/unit-57.js"></script>
+    <script src="units/unit-58.js"></script>
+    <script src="units/unit-59.js"></script>
+    <script src="units/unit-60.js"></script>
+
+    <!-- C1 Level Units (61-75) - Advanced -->
+    <script src="units/unit-61.js"></script>
+    <script src="units/unit-62.js"></script>
+    <script src="units/unit-63.js"></script>
+    <script src="units/unit-64.js"></script>
+    <script src="units/unit-65.js"></script>
+    <script src="units/unit-66.js"></script>
+    <script src="units/unit-67.js"></script>
+    <script src="units/unit-68.js"></script>
+    <script src="units/unit-69.js"></script>
+    <script src="units/unit-70.js"></script>
+    <script src="units/unit-71.js"></script>
+    <script src="units/unit-72.js"></script>
+    <script src="units/unit-73.js"></script>
+    <script src="units/unit-74.js"></script>
+    <script src="units/unit-75.js"></script>
+
+    <!-- C2 Level Units (76-90) - Mastery -->
+    <script src="units/unit-76.js"></script>
+    <script src="units/unit-77.js"></script>
+    <script src="units/unit-78.js"></script>
+    <script src="units/unit-79.js"></script>
+    <script src="units/unit-80.js"></script>
+    <script src="units/unit-81.js"></script>
+    <script src="units/unit-82.js"></script>
+    <script src="units/unit-83.js"></script>
+    <script src="units/unit-84.js"></script>
+    <script src="units/unit-85.js"></script>
+    <script src="units/unit-86.js"></script>
+    <script src="units/unit-87.js"></script>
+    <script src="units/unit-88.js"></script>
+    <script src="units/unit-89.js"></script>
+    <script src="units/unit-90.js"></script>
+
+    <!-- Exercises Data -->
+    <script src="exercises.js"></script>
+
+    <!-- Main app script -->
+    <script src="app.js"></script>
+</body>
+</html>
